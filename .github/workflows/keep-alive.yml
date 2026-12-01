@@ -1,0 +1,16 @@
+name: Keep Isla Yu Alive
+on:
+  schedule:
+    - cron: '0 12 */2 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase - Isla Yu
+        run: |
+          curl -s -X GET "https://xeikxptcyrkzdxgshgub.supabase.co/rest/v1/unidades?select=id&limit=1" \
+          -H "apikey: TU_ANON_KEY" \
+          -H "Authorization: Bearer TU_ANON_KEY"
+          echo "Keep-alive Isla Yu OK - $(date)"
